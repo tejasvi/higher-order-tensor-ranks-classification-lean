@@ -1,0 +1,38 @@
+START 2026-12-20T23:36:14Z host (redacted)
+8cad5f2a709f39bf5027a41b882791b418fce12cd0f77ea467e3962282e8492e  TensorRanksII/Defs.lean
+3943e817ee93e7214d2d4a69e9e97c82de4cf768c889f56f8bc2808efea1891e  TensorRanksII/ArcTensor.lean
+ab9aabfa390aa0ef7dc066caa422902d78b772141af60bcb58d2839dd0da594a  TensorRanksII/Weighted.lean
+48adfb86fa04c4c7da857b7d9044951525c164729bf94fcca9e93f56406e2e76  TensorRanksII/ArcCount.lean
+dc8d15627b9aa79d844c65add98c8f2bde925f9b3e2e98fb66660212bc4743ac  TensorRanksII/ArcCover.lean
+9cf844708f9a021b8addc5f3be961b0771efe13be594c3cec99d195f3bb78e04  TensorRanksII/OrderD.lean
+a381c826033b3775b1c0f961b34e2a1eebf508f4ba8deebe858a2d6bd2c7d56a  TensorRanksII/OrderDCount.lean
+a08a2e324fa7688af480f8837e555a3094e76bc6ca03e8524e7f480a4f0a2276  TensorRanksII/Prop22.lean
+31f658fd85e9c987dac34fe600e85b3976e1bfd44dd3a245fd5cde2ee5a0ff3e  TensorRanksII/OrderDFF.lean
+c7c4fdc879773a2f8e7f5c66f343004a4c0ae14430d8c6a59288f9f61bb72c2d  TensorRanksII/Theorem12.lean
+af7181e3805adaf779457842a7bcb00cc15a3e76867b5472b6c1713fbbcbc04d  TensorRanksII/OrderDGen.lean
+c87092932ac816a123d655fd7cab21c72f552088679ce984d89439bb9e10c2cb  TensorRanksII/Asym.lean
+48c09e44af5529816a088681f465c586b9cfa9a44784efa19de833be94a43f0a  TensorRanksII/Thm11Sharp.lean
+d8492e8e3186ec66810f821437bad5d8b2ad9190340f9cd3fb2166603d498fc7  TensorRanksII/Cor13.lean
+668cbed6552b6cf346a852071dea64ae7caa84e8bd511fdaea8790e88e1f7409  TensorRanksII/DSum.lean
+6138b53440e3f3d818f7a3adb878c2d85a0e76f62d21045f55a3e04b5fde22b4  TensorRanksII/Cor13bInfra.lean
+5344213cd5a6cdde60b0377aa9ee9b144a69ee8fb75927b702e8e5c6df5763b7  TensorRanksII/Cor13b.lean
+86f808c06b18828eb519f89244cf3281a2a5f36cf1eb66b5031b44cbf3349b98  TensorRanksIICheck/AxTensorRanksII.lean
+TensorRanksII_Defs rc=0 start=2026-12-20T23:36:14Z end=2026-12-20T23:36:22Z
+TensorRanksII_Weighted rc=0 start=2026-12-20T23:36:22Z end=2026-12-20T23:36:27Z
+TensorRanksII_ArcTensor rc=0 start=2026-12-20T23:36:22Z end=2026-12-20T23:36:27Z
+TensorRanksII_ArcCount rc=0 start=2026-12-20T23:36:27Z end=2026-12-20T23:36:31Z
+TensorRanksII_ArcCover rc=0 start=2026-12-20T23:36:27Z end=2026-12-20T23:36:32Z
+TensorRanksII_OrderD rc=0 start=2026-12-20T23:36:32Z end=2026-12-20T23:36:35Z
+TensorRanksII_OrderDCount rc=0 start=2026-12-20T23:36:35Z end=2026-12-20T23:36:47Z
+TensorRanksII_Prop22 rc=0 start=2026-12-20T23:36:47Z end=2026-12-20T23:36:51Z
+TensorRanksII_OrderDFF rc=0 start=2026-12-20T23:36:51Z end=2026-12-20T23:37:00Z
+TensorRanksII_Theorem12 rc=0 start=2026-12-20T23:37:00Z end=2026-12-20T23:37:10Z
+TensorRanksII_OrderDGen rc=0 start=2026-12-20T23:37:10Z end=2026-12-20T23:37:14Z
+TensorRanksII_Asym rc=0 start=2026-12-20T23:37:10Z end=2026-12-20T23:37:17Z
+TensorRanksII_Thm11Sharp rc=0 start=2026-12-20T23:37:17Z end=2026-12-20T23:37:34Z
+TensorRanksII_Cor13 rc=0 start=2026-12-20T23:37:34Z end=2026-12-20T23:37:43Z
+TensorRanksII_DSum rc=0 start=2026-12-20T23:37:43Z end=2026-12-20T23:37:50Z
+TensorRanksII_Cor13bInfra rc=0 start=2026-12-20T23:37:50Z end=2026-12-20T23:37:56Z
+TensorRanksII_Cor13b rc=0 start=2026-12-20T23:37:56Z end=2026-12-20T23:38:38Z
+TensorRanksIICheck_AxTensorRanksII rc=0 start=2026-12-20T23:38:38Z end=2026-12-20T23:38:40Z
+ALLDONE 2026-12-20T23:38:40Z
