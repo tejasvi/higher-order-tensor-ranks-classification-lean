@@ -1,6 +1,7 @@
-# TensorRanksII — Lean 4 companion record
+# TensorRanksII — Lean 4 companion record (version 2)
 
-Lean 4 / Mathlib formalization of the finite-field core of Sections 1–3 of the paper
+Lean 4 / Mathlib formalization of the finite-field core of Sections 1–3 and of Section 4
+(Theorem 1.4) of the paper
 
 > Tejasvi Singh Tomar, *Higher-Order Slice-Rank Stability, Weighted G-Stable Rank Rounding,
 > Non-Commutative Rank, and Complete Classification of Geometric Rank ≤ 3 Tensors* (2026).
@@ -9,7 +10,11 @@ Lean 4 / Mathlib formalization of the finite-field core of Sections 1–3 of the
 
 References of the form "line N" point to lines of the paper's LaTeX source `main.tex`.
 
-**Numbering.** This record uses the published numbering of the paper: Theorem 1.1 (weighted rounding), Corollary 1.2 (asymmetric descent) and Theorem 1.3 (order-`d` cyclic-arc simplex tensors). The Lean module and declaration names (`Theorem12.lean`, `Cor13.lean`, `Cor13bInfra.lean`, `Cor13b.lean`, `cor13_part1`, `cor13_part2`, …), the docstrings inside the Lean sources, and the audit reports in `audits/` use an earlier numbering in which the order-`d` theorem (published Theorem 1.3) was called Theorem 1.2 and the asymmetric-descent corollary (published Corollary 1.2) was called Corollary 1.3; the Lean sources are kept byte-identical to the audited build.
+**Version 2** adds Section 4 (non-commutative rank of bounded-rank matrix spaces): all three parts of
+Theorem 1.4 and Lemma 4.2, plus the tightness of Theorem 1.4(2) for `r = 0, 1, 2, 3, 4`. The 17 library
+modules and the check module of version 1 are unchanged, byte for byte (`Defs.lean` is shared).
+
+**Numbering.** This record uses the published numbering of the paper: Theorem 1.1 (weighted rounding), Corollary 1.2 (asymmetric descent), Theorem 1.3 (order-`d` cyclic-arc simplex tensors) and Theorem 1.4 (non-commutative rank). The Section 4 modules (`Ncrk*.lean`) and their audits use this published numbering. The version 1 module and declaration names (`Theorem12.lean`, `Cor13.lean`, `Cor13bInfra.lean`, `Cor13b.lean`, `cor13_part1`, `cor13_part2`, …), the docstrings inside those sources, and the `AUDIT_T15_*` reports use an earlier numbering in which the order-`d` theorem (published Theorem 1.3) was called Theorem 1.2 and the asymmetric-descent corollary (published Corollary 1.2) was called Corollary 1.3; those sources are kept byte-identical to the audited build.
 
 License: Apache-2.0 (see `LICENSE`).
 
@@ -19,9 +24,9 @@ License: Apache-2.0 (see `LICENSE`).
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean/lean-toolchain`) |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
-| Modules | 17 library modules (`lean/TensorRanksII/*.lean`) + 1 check module (`lean/TensorRanksIICheck/AxTensorRanksII.lean`) |
-| Build | clean from-scratch build into an empty olean directory: 18/18 modules compiled, 0 errors, 0 warnings (`build_final/`) |
-| Axioms | every checked declaration depends only on `[propext, Classical.choice, Quot.sound]` (see `VERIFICATION.md`) |
+| Modules | 31 library modules (`lean/TensorRanksII/*.lean`: 17 for Sections 1–3, 14 `Ncrk*` for Section 4) + 3 check modules (`lean/TensorRanksIICheck/`: `AxTensorRanksII`, `AxNcrk`, `AllModules`) |
+| Build | clean from-scratch build into an empty olean directory: 34/34 modules compiled, 0 errors, 0 warnings (`build_final/`) |
+| Axioms | every checked declaration depends only on `[propext, Classical.choice, Quot.sound]` or a subset of it (see `VERIFICATION.md`) |
 | Forbidden constructs | no `sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` |
 | Review | independent statement-faithfulness audit of each milestone, with responses (`audits/`) |
 
@@ -29,14 +34,17 @@ License: Apache-2.0 (see `LICENSE`).
 
 The recorded build compiled each file directly with `lean` (single-threaded, options
 `-DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false`) against a prebuilt Mathlib at
-the commit above, in dependency order:
+the commit above, in dependency order (at most four files at a time):
 
-1. `Defs`
-2. `ArcTensor`, `Weighted`
-3. `ArcCount`, `ArcCover`
-4. `OrderD`, then `OrderDCount`, `Prop22`, `OrderDFF`, `Theorem12`
-5. `OrderDGen`, `Asym`, then `Thm11Sharp`, `Cor13`, `DSum`, `Cor13bInfra`, `Cor13b`
-6. `TensorRanksIICheck/AxTensorRanksII` (prints the axioms of every headline declaration)
+1. `Defs`, `NcrkDefs`
+2. `ArcTensor`, `Weighted`, `NcrkG`, `NcrkTransport`
+3. `ArcCount`, `ArcCover`, `NcrkBlock`; then `OrderD`, `NcrkRec`; then `OrderDCount`, `NcrkPopcount`
+4. `Prop22`, `NcrkRank2`, `NcrkDescent`; then `OrderDFF`, `NcrkRank2Prim`, `NcrkLem42`; then
+   `Theorem12`, `NcrkRank2Struct`
+5. `OrderDGen`, `Asym`, `NcrkGBound`; then `Thm11Sharp`, `NcrkTight`, `NcrkSlice`
+6. `Cor13`, `TensorRanksIICheck/AxNcrk`; then `DSum`, `Cor13bInfra`, `Cor13b`
+7. `TensorRanksIICheck/AxTensorRanksII`, `TensorRanksIICheck/AllModules` (imports all 31 library
+   modules together, so that the build checks that they coexist without name clashes)
 
 `lean/lakefile.toml` is provided for convenience (`lake exe cache get && lake build`), but the
 recorded build did not go through Lake.
@@ -44,7 +52,8 @@ recorded build did not go through Lake.
 ## What is formalized
 
 "Named hypothesis" means a cited published result taken as an explicit premise of the theorems
-that use it (see the next section). Everything else is proved outright.
+that use it (see the section after next). Everything else is proved outright. Section 4 uses no named
+hypotheses.
 
 ### Foundations (`Defs.lean`)
 - Order-`d` tensors `TensorD F J`, slice rank (mode-sorted slice decompositions), base change, zero
@@ -89,7 +98,48 @@ that use it (see the next section). Everything else is proved outright.
   `v` and `SR_F(T) > (1 − ε) Φ_d(s)`: `cor13_part2` (`DSum.lean`: direct sums and identity tensors;
   `Cor13bInfra.lean`, `Cor13b.lean`).
 
-## Named hypotheses
+### Section 4: non-commutative rank of bounded-rank matrix spaces (version 2)
+Every statement below holds in every characteristic (finite fields and `q = 2` included) and uses no
+named hypothesis.
+- **Definitions** (`NcrkDefs.lean`, line 174): `crk L` (maximum rank in a matrix space
+  `L ⊆ Mat_{m × n}(K)`), compressions `IsCompression L U Y` (`A(U) ⊆ Y` for all `A ∈ L`; the paper's
+  `(p, q)`-compression with `p = dim Y`, `q = codim U`, `Y = W^⊥`), and `ncrk L`, *defined* as the minimal
+  compression size `dim Y + codim U`. This is the quantity line 174 calls `ncrk`; its identification with
+  the non-commutative rank is Fortin–Reutenauer's theorem [FR04, Theorem 1], which is not formalized.
+  For `L ⊆ Mat(F)`, `L ⊗_F F̄` is modelled as the `F̄`-span of the entrywise image of `L` (`scalarExt`,
+  `NcrkPopcount.lean`), with `F̄ = AlgebraicClosure F`.
+- **Theorem 1.4(1)**, `ncrk(L ⊗ F̄) ≤ 2r − s₂(r)` with `r = crk(L ⊗ F̄)`, for every field `F`:
+  `ncrk_scalarExt_algClosure_le` (and `ncrk_scalarExt_le` for any infinite extension). Proof as in
+  lines 460–480: rank normal form (`NcrkTransport.lean`), the block lemma `S ≡ 0`, `RQ = 0`
+  (`NcrkBlock.lean`, via a Schur complement and polynomial constant terms), `r_Q + r_R ≤ r` and the
+  recursion `ncrk L ≤ r + ncrk Q(L)`, `ncrk L ≤ r + ncrk R(L)` (`NcrkRec.lean`).
+- **Theorem 1.4(2)**, `ncrk(L ⊗ F̄) ≤ g(r)` with `g(0) = 0`, `g(4) = 6`, `g(r) = r + g(⌊r/2⌋)`, its closed
+  form `2r − s₂(r) − 1_{∃ t ≥ 0, 4·2^t ≤ r < 5·2^t}`, and `ncrk ≤ 6` for `r = 4`, for every field `F`:
+  `ncrk_scalarExt_algClosure_le_gfun`, `ncrk_scalarExt_algClosure_le_gfun_closed`,
+  `ncrk_scalarExt_algClosure_le_six` (`NcrkG.lean`, `NcrkGBound.lean`). The rank-`≤ 2` input
+  (Lemma `lem:rank2-class`, lines 409–448) is formalized as `rank2_structure` (`NcrkRank2*.lean`): for a
+  space with `crk ≤ 2 < ncrk`, nonzero elements have rank 2, with at least 4 columns there is a common
+  kernel vector, and there is an annihilating functional `ψ`. These are three consequences of case (4)
+  (primitive `Alt₃`) of the lemma, not the four-type classification itself. In the `r = 4` step (line 482)
+  the paper's Grassmannian "sweep" is replaced by this functional and the fact that a space over an
+  infinite field is not a union of three proper subspaces.
+- **Tightness of Theorem 1.4(2) for `r = 0, 1, 2, 3, 4`** (line 184): for every field `F` there is
+  `L ⊆ Mat(F)` with `crk(L ⊗ F̄) = r` and `ncrk(L ⊗ F̄) = g(r) = 0, 1, 3, 4, 6`: `ncrk_tight_scalarExt`
+  (`NcrkTight.lean`; witnesses `0`, `E₁₁`, `Alt₃`, `Alt₃ ⊕ E₁₁`, `Alt₃ ⊕ Alt₃` from line 486, via
+  `crk Alt₃ = 2`, `ncrk Alt₃ = 3` and additivity of `crk` and `ncrk` under block-diagonal sums).
+- **Lemma 4.2** (lines 452–458), over a perfect field `F`: an `F`-defined compression of `L` of size
+  exactly `ncrk(L ⊗ F̄)`: `lem_ncrk_descent` (`NcrkLem42.lean`: submodularity, the greatest optimal
+  first space `U*`, `Gal(F̄/F)`-invariance; `NcrkDescent.lean`: Galois descent of subspaces,
+  `finrank_Fpts`, using Mathlib's infinite Galois theory).
+- **Theorem 1.4(3)** (line 185), over a perfect field `F`: if `rank M(x) ≤ r` for every `x ∈ F̄^a`
+  (equivalent to the paper's `max = r`, since `g` is monotone), then `SR_F(T) ≤ g(r) ≤ 2r − s₂(r)`:
+  `sliceRank_le_gfun`, `sliceRank_le_gfun_le`; also `SR_F(T) ≤ ncrk(M(F^a) ⊗ F̄)`: `sliceRank_le_ncrk`
+  (`NcrkSlice.lean`, with the slice rank of `Defs.lean`).
+- The statements over an infinite field `K` with `crk` and compressions over `K` itself
+  (`ncrk_le_two_mul_sub_popcount`, `ncrk_le_gfun`, `ncrk_le_gfun_closed`, `ncrk_le_six_of_crk_eq_four`,
+  `ncrk_tight`) are `K`-rational variants; for algebraically closed `K` they are the paper's statements.
+
+## Named hypotheses (Sections 2–3 only)
 
 These enter only as explicit premises (`def … : Prop` or `structure`), never as axioms.
 
@@ -114,7 +164,10 @@ rank.
 - The number-field and integral parts of Theorems 1.1(2) and 1.3 and of Corollary 1.2(2)
   (Dirichlet/Minkowski/Chebotarev); Theorem 1.3(3); the Lang–Weil identification
   `liminf_m AR_{F_{q^m}}(T) = GR(T)`.
-- Sections 4–6 (non-commutative rank, geometric rank ≤ 3, higher formats).
+- In Section 4: the tightness of Theorem 1.4(2) at `r = 6` (the space `X(2, 5)` and its `30 × 30` blow-up,
+  line 486); the identification of `ncrk` with the non-commutative rank [FR04]; the four-type statement
+  of Lemma `lem:rank2-class` as such (only the consequences above).
+- Sections 5–6 (geometric rank ≤ 3, higher formats).
 
 ## Acknowledgement
 

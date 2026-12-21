@@ -4,7 +4,7 @@
 
 Auditor: independent, read-only. Nothing was built or run.
 Paper: `main.tex`, §1 (lines 81–230) and §2 (lines 228–330).
-Lean: `work_tr2/TensorRanksII/{Defs, ArcTensor, ArcCount, OrderD, OrderDCount, Prop22, OrderDFF, Theorem12}.lean` and `work_tr2/TensorRanksIICheck/AxTensorRanksII.lean`. Every file had an mtime earlier than 21:00 UTC and none changed while I was reading.
+Lean: `lean/TensorRanksII/{Defs, ArcTensor, ArcCount, OrderD, OrderDCount, Prop22, OrderDFF, Theorem12}.lean` and `lean/TensorRanksIICheck/AxTensorRanksII.lean`. Every file had an mtime earlier than 21:00 UTC and none changed while I was reading.
 Mathlib cross-check: `FiniteField.Extension` and `FiniteField.Extension.frob` were read in `pkg/lean/.lake/packages/mathlib/Mathlib/FieldTheory/Finite/Extension.lean:48,103-111`. `frob x = x ^ Nat.card k`, which is the q-Frobenius, and `Extension k p n` has `Nat.card = (Nat.card k)^n`.
 
 Side note: `TensorRanksII/Weighted.lean` (Theorem 1.1, outside this scope) appeared in the directory at 21:10:50 UTC, while this audit was running. I did not audit it, and the Ax file does not import it.

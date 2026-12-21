@@ -3,7 +3,7 @@
 # AUDIT T15 / Milestone 2 / round 1: statement faithfulness
 
 **Scope.** Theorem 1.1(1) over perfect `F`, Theorem 1.1(2) over finite fields, Corollary 1.3(1).
-**Files.** `work_tr2/TensorRanksII/{Weighted,ArcCover,Asym,Thm11Sharp,Cor13}.lean`. For definitions I also read
+**Files.** `lean/TensorRanksII/{Weighted,ArcCover,Asym,Thm11Sharp,Cor13}.lean`. For definitions I also read
 `Defs.lean`, `ArcTensor.lean` and `OrderD.lean`.
 **Paper.** `main.tex`. Thm 1.1 is at lines 99–114, with C(α) at 102. Cor 1.3 is at 118–131, with Φ_d at 121–126 and (1) at 128. LP_α is at 332–336.
 The proof of Thm 1.1 is at 338–387: Case 1 at 343, Case 2 at 348, part (2) at 357, the asymmetric family at 359–367, its cover at 371 and its count at 376.

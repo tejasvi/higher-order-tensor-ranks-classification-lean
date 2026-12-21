@@ -3,7 +3,7 @@
 # AUDIT T15 / Milestone 2b / round 1: statement faithfulness of Corollary 1.3(2) over finite fields
 
 **Scope.** Corollary 1.3(2) (`cor:asymmetric-descent`) over finite fields only. The number-field half is out of scope.
-**Files in scope.** `work_tr2/TensorRanksII/{DSum,Cor13bInfra,Cor13b}.lean`.
+**Files in scope.** `lean/TensorRanksII/{DSum,Cor13bInfra,Cor13b}.lean`.
 **Definitions also read.** `Defs.lean` (`HasSliceDecomp`, `sliceRank`, `baseChange`, `zeroSet`, `analyticRank`), `Cor13.lean` (`HasSliceDecompCounts`, `PhiD`), `Asym.lean` (`asymD`, `asym_sliceRank_exact`), `OrderD.lean` (the monomial family), `Thm11Sharp.lean` (`approxCaps`, `approxCaps_props`), and the signatures of `sliceRank_pos` / `ne_zero_of_sliceRank_pos` (`Theorem12.lean:123,139`) and `arcTensor_baseChange_decomp` (`ArcCover.lean:88`).
 **Paper locations (`main.tex`).**
 - Cor 1.3: l.118–131. Φ_d: l.119–126. Part (2): l.129.
